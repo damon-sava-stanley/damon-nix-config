@@ -1,5 +1,33 @@
 # Deeley approved application deployment
 
+## App-only releases from main
+
+Deeley's `remote-zettel-main-release.timer` checks the authenticated GitHub
+`refs/heads/main` 20 seconds after the previous poll finishes. Direct pushes and
+commits published by approved Work tasks use the same path. Each update must
+fast-forward the deployed app and the enrolled worker base. New runs capture the
+updated base. Runs already queued keep their original revision.
+
+The host pins the package recipe and toolchain. The follower copies verified Git
+objects into the Work source, serializes pointer updates against publisher
+reservations, builds the exact commit, rechecks GitHub, selects the app's Nix
+profile, and restarts `remote-zettel.service`. Health checks bind the observed
+revision to the serving process. Failed builds leave the serving app in place.
+Failed health restores the previous profile and records the unhealthy commit
+under `/var/lib/remote-zettel-main-release/unhealthy`. A subsequent push retries
+with the new commit. A busy publisher defers catch-up to a later poll.
+
+Install this host change once with `./install.sh`. Work displays release status.
+For operational detail use `journalctl -u remote-zettel-main-release.service`.
+The existing operator recovery hold pauses polling. The app profile lives at
+`/nix/var/nix/profiles/remote-zettel-main`; the host's pinned app supplies the
+initial fallback. Host and dependency-recipe updates still use the Nix config.
+
+## Earlier whole-host deployment
+
+The following records describe the previous controller and its commissioning.
+
+
 Status (2026-11-19): the original publisher and deployment journals are already
 commissioned. A host update exposed incompatible Work/controller policy changes.
 The selected profile and boot default were reconciled to the running generation;

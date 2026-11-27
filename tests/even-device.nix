@@ -18,9 +18,10 @@ assert lib.hasInfix "zz-even-writing.conf" systemConfig.system.activationScripts
 assert lib.hasInfix "888532bcb266c19973e29042cc3f0bf8ac77dafe02856fe65c55bfaeae66919f" systemConfig.system.activationScripts.remote-zettel-writing-trial-cleanup.text;
 assert lib.hasInfix "inbox notes archive writing" systemConfig.system.activationScripts.remote-zettel-acls.text;
 assert lib.hasInfix "u:remote-zettel:rwX,u:$data_owner:rwX,g:remote-zettel-data:rwX,m::rwX" systemConfig.system.activationScripts.remote-zettel-acls.text;
-assert lib.hasInfix (builtins.unsafeDiscardStringContext (toString app.package)) web.serviceConfig.ExecStart;
 assert app.cloudflareAccess.publicHostname == "zettel.ss-damon.com";
 pkgs.runCommandLocal "even-device-persistence-test" {} ''
+  grep -Fq 'exec ${app.package}/bin/remote-zettel' ${web.serviceConfig.ExecStart}
+  grep -Fq 'exec /nix/var/nix/profiles/remote-zettel-main/bin/remote-zettel' ${web.serviceConfig.ExecStart}
   test -f ${app.package}/lib/remote-zettel/src/server/even-device-access.js
   grep -q evenDeviceFeaturePath ${app.package}/lib/remote-zettel/src/server/even-device-access.js
   grep -Fq '"commit":"${expectedRevision}"' ${app.package}/lib/remote-zettel/build-revision.json

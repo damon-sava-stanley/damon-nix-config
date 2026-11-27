@@ -19,4 +19,5 @@ if [[ ${1:-} == --check ]]; then
   echo "Update preflight passed: $target"
   exit 0
 fi
-sudo nixos-rebuild switch --store-path "$target"
+# Skip the rebuild tool's self-build, which would evaluate <nixos-config>.
+sudo nixos-rebuild switch --no-reexec --store-path "$target"

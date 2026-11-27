@@ -146,6 +146,14 @@
       };
 
       checks.${system} = {
+        remote-zettel-main-release = pkgs.runCommandLocal "remote-zettel-main-release-tests" {
+          nativeBuildInputs = [ pkgs.git pkgs.socat pkgs.python3 ];
+          MAIN_RELEASE_SCRIPT = ./scripts/main-release.py;
+        } ''
+          python3 ${./tests/main-release.py}
+          touch "$out"
+        '';
+
         app-release-source = import ./tests/app-release-test.nix {
           inherit pkgs; targetConfig = self.nixosConfigurations.deeley.config;
         };

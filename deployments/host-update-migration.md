@@ -32,7 +32,7 @@ Do not blindly roll back a generation or restore an old database over later work
 the publicly available running and target Work/controller metadata, and reports
 known policy conflicts without sudo or selecting a system profile.
 `./install.sh` performs the same preflight, then invokes `nixos-rebuild switch
---store-path` on that exact built target. A temporary GC root retains it through
+--no-reexec --store-path` on that exact built target. A temporary GC root retains it through
 activation. Existing privileged pre-switch checks remain authoritative.
 
 This is an early diagnostic, not a migration or a full drain/activation rehearsal.

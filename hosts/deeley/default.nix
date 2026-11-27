@@ -25,8 +25,10 @@ in
 {
   imports = [
     ./remote-zettel-software.nix
+    remote-zettel.nixosModules.zotero-sources
     ../../modules/nixos/remote-zettel-software-publication.nix
     ../../modules/nixos/remote-zettel-self-deployment.nix
+    ../../modules/nixos/main-release.nix
     ./hardware-configuration.nix
     ../../modules/nixos/base.nix
     ../../modules/nixos/cloudflared.nix
@@ -120,6 +122,7 @@ in
     publisherOutcomeService.package = remote-zettel-runtime.packages.${pkgs.stdenv.hostPlatform.system}.default;
     dataRoot = "/home/damon/Dropbox/000_zettelkasten";
     dataOwner = "damon";
+    zoteroCollectionKey = "NF87E5JW";
     cloudflareAccess = {
       teamDomain = "late-thunder-9219.cloudflareaccess.com";
       audience = "68d97452fec8a3717afe57ce54949614ed41ea5f5cad9c52b68c988404d255a9";

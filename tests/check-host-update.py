@@ -127,7 +127,7 @@ done
     def test_switch_uses_exact_checked_store_path(self):
         code, calls, target = self.run_installer()
         self.assertEqual(code, 0)
-        self.assertEqual(calls, ['build', 'preflight', 'nixos-rebuild', 'switch', '--store-path', target])
+        self.assertEqual(calls, ['build', 'preflight', 'nixos-rebuild', 'switch', '--no-reexec', '--store-path', target])
 
 
 if __name__ == '__main__':
