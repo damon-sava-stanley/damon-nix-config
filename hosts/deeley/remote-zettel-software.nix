@@ -19,7 +19,7 @@
     package = remote-zettel-software.packages.${pkgs.stdenv.hostPlatform.system}.default;
     runtimeSource = remote-zettel-software-policy.outPath;
     trustedSource = remote-zettel-software.outPath;
-    npmDepsHash = "sha256-UXW2sL+XdNuo+pUhqzczvubdRyc3i8bKLRvGq5r/U4Q=";
+    npmDepsHash = "sha256-/lQkwekSpD8xGZtw3Y7gw0wwi0DhTw30oujrzlZ1Lk4=";
     identities = {
       host = { uid = 3301; gid = 3301; };
       executor = { uid = 3302; gid = 3302; };

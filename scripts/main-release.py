@@ -303,7 +303,9 @@ class Follower:
 
 
 if __name__ == '__main__':
-    follower = Follower(json.loads(Path(sys.argv[1]).read_text()))
+    configuration = json.loads(Path(sys.argv[1]).read_text())
+    PROFILE = Path(configuration['profile'])
+    follower = Follower(configuration)
     try:
         if not HOLD.exists():
             if (STATE/'activation.json').exists():

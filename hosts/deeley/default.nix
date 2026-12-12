@@ -25,7 +25,6 @@ in
 {
   imports = [
     ./remote-zettel-software.nix
-    remote-zettel.nixosModules.zotero-sources
     ../../modules/nixos/remote-zettel-software-publication.nix
     ../../modules/nixos/remote-zettel-self-deployment.nix
     ../../modules/nixos/main-release.nix

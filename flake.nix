@@ -10,15 +10,15 @@
     };
     # Execution/publisher policy is enrolled independently of web application updates.
     remote-zettel-runtime = {
-      url = "path:/nix/store/agalarqc5d5idjwg8q81sil1wnxx86jg-source";
+      url = "path:/nix/store/13wvx96xhql1r84d1szqhx70rp43mqwg-source";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     remote-zettel-software = {
-      url = "path:/nix/store/agalarqc5d5idjwg8q81sil1wnxx86jg-source";
+      url = "path:/nix/store/13wvx96xhql1r84d1szqhx70rp43mqwg-source";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     remote-zettel-software-policy = {
-      url = "path:/nix/store/agalarqc5d5idjwg8q81sil1wnxx86jg-source";
+      url = "path:/nix/store/13wvx96xhql1r84d1szqhx70rp43mqwg-source";
       flake = false;
     };
     remote-zettel-software-source = {
@@ -176,7 +176,6 @@
           }).config;
         in import ./tests/remote-zettel-self-deployment.nix {
           inherit pkgs; systemConfig = self.nixosConfigurations.deeley.config;
-          deploymentHeld = false;
           variants = map variant [ "0000000000000000000000000000000000000000" "1111111111111111111111111111111111111111" ];
         };
         remote-zettel-enrollment = import ./tests/remote-zettel-enrollment.nix { inherit pkgs; };

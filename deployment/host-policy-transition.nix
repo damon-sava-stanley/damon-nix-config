@@ -1,7 +1,7 @@
 { config, lib, pkgs, remote-zettel-software, ... }:
 let
   before = builtins.fromJSON (builtins.readFile ./host-policy-before.json);
-  epoch = "host-20261120";
+  epoch = "astra62-1120";
   state = "/var/lib/remote-zettel-host-upgrades/${epoch}";
   retain = path: builtins.appendContext path { "${path}" = { path = true; }; };
   writer = name: path: rec {
@@ -27,6 +27,11 @@ let
   };
 in {
   services.remote-zettel = {
+    additionalRepositories = lib.mkForce [
+      (instance.plan.descriptor // instance.publication.plan.descriptor // {
+        historyRoot = "/var/lib/remote-zettel-software-history";
+      })
+    ];
     workPilot = {
       epoch = lib.mkForce epoch;
       coordinatorStatePath = lib.mkForce "/var/lib/remote-zettel/work/${epoch}/state.sqlite";
@@ -40,7 +45,7 @@ in {
       executorRoot = "/var/lib/${builtins.baseNameOf (builtins.dirOf before.storiesEnrollment.profile.supervisorSocket)}";
       sourceRepository = before.upgrade.topology.sourceConfiguration.repository;
       sourceStateDirectory = before.upgrade.topology.sourceConfiguration.stateDirectory;
-      writerDefinitions = writer "epoch-agent-approval-v1-writer-definitions" before.generation.bundle;
+      writerDefinitions = writer "epoch-${before.generation.epoch}-writer-definitions" before.generation.bundle;
     };
     upgrade.sshConfigurationFile = primarySSH;
     upgrade.dispatcher = builtins.dirOf targetSSH.helper + "/ssh-publication-owner-dispatch.py";
@@ -50,10 +55,9 @@ in {
       baseCommitFile = lib.mkForce "/var/lib/remote-zettel-software-source-state-${epoch}/base";
     };
     selfDeployment = {
-      # Fresh journals and the refreshed captured host are commissioned by the
-      # separate resume operator. The global maintenance hold gates startup.
-      enable = lib.mkForce true;
-      automatic.enable = lib.mkForce true;
+      # Deeley follows main through its app-only release service.
+      enable = lib.mkForce false;
+      automatic.enable = lib.mkForce false;
       stateGeneration = "${epoch}-v2";
     };
   };

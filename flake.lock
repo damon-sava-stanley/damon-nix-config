@@ -27,11 +27,11 @@
     "citeref-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1790937135,
-        "narHash": "sha256-kl2I/bZlUmwzfTURCJ92L7dzQtEsknfEtBms3z+wtVs=",
+        "lastModified": 1795627549,
+        "narHash": "sha256-06ykH3LjZJmDPXCz7UFLKvfXfNyQOV1dxeI58eE/l6s=",
         "owner": "urtzienriquez",
         "repo": "citeref.nvim",
-        "rev": "a5daee9e88f38ad071ad41c2ce6a4a7a384d35ff",
+        "rev": "3ddd9a61d3fc5ca1ea9cd1e42ff15f960665a1c3",
         "type": "github"
       },
       "original": {
@@ -120,11 +120,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794943722,
-        "narHash": "sha256-Qkh6uNyMsic61gfyOO8VXnC+HEBdti6Xe2kKiMf66O0=",
+        "lastModified": 1795325060,
+        "narHash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "5643e73425b85ac359ba2aaf83deae8ce1cd7968",
+        "rev": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
         "type": "github"
       },
       "original": {
@@ -136,11 +136,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795137884,
-        "narHash": "sha256-iKXCN36qYfBni+3nH4vAd98/kshoIsPB2S9mYWhma30=",
+        "lastModified": 1795370043,
+        "narHash": "sha256-s/0jq8usZtLVOolYBwmyUmd3JsfAu7w3FU+a0dgMqSY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "ab5c18fdedfc8f9bbc9d773f10a540790e2787a7",
+        "rev": "0dc498bfe49baeb18b0f9891e800b53bb2603193",
         "type": "github"
       },
       "original": {
@@ -152,11 +152,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1795085501,
-        "narHash": "sha256-S5keGWzaKpuXo9MNoIC2FfTIuTyTnx8P4NhYJMEsTLI=",
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0bb8272318b4ca41bf0edc6224df3e3e3046b70d",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
         "type": "github"
       },
       "original": {
@@ -196,11 +196,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795198708,
-        "narHash": "sha256-dcYyf856iWojnDedei+3AwInG2U9R5IyWF7iLpWfVKo=",
+        "lastModified": 1795790760,
+        "narHash": "sha256-sDXGfu2XoIYO6GTOv1XUJ7p8IVnvx0CzLKNMLt+xFSg=",
         "ref": "refs/heads/main",
-        "rev": "d1def4583f7fa045e2d81b1d9053205aaaafe84e",
-        "revCount": 218,
+        "rev": "c9eb5a8fc9c8817d1603e8e3bc2da443adf6d406",
+        "revCount": 222,
         "type": "git",
         "url": "ssh://git@github.com/damon-sava-stanley/remote-zettel.git"
       },
@@ -217,12 +217,12 @@
       },
       "locked": {
         "lastModified": 0,
-        "narHash": "sha256-sFJLGuPBa6NVZ36dChABT1vRiRkPBz10vL61c7XByF0=",
-        "path": "/nix/store/agalarqc5d5idjwg8q81sil1wnxx86jg-source",
+        "narHash": "sha256-HK+HmBSOarP9mFZnt4/E0gM0qRIqyyZQJQdXAeDXOt8=",
+        "path": "/nix/store/13wvx96xhql1r84d1szqhx70rp43mqwg-source",
         "type": "path"
       },
       "original": {
-        "path": "/nix/store/agalarqc5d5idjwg8q81sil1wnxx86jg-source",
+        "path": "/nix/store/13wvx96xhql1r84d1szqhx70rp43mqwg-source",
         "type": "path"
       }
     },
@@ -234,12 +234,12 @@
       },
       "locked": {
         "lastModified": 0,
-        "narHash": "sha256-sFJLGuPBa6NVZ36dChABT1vRiRkPBz10vL61c7XByF0=",
-        "path": "/nix/store/agalarqc5d5idjwg8q81sil1wnxx86jg-source",
+        "narHash": "sha256-HK+HmBSOarP9mFZnt4/E0gM0qRIqyyZQJQdXAeDXOt8=",
+        "path": "/nix/store/13wvx96xhql1r84d1szqhx70rp43mqwg-source",
         "type": "path"
       },
       "original": {
-        "path": "/nix/store/agalarqc5d5idjwg8q81sil1wnxx86jg-source",
+        "path": "/nix/store/13wvx96xhql1r84d1szqhx70rp43mqwg-source",
         "type": "path"
       }
     },
@@ -247,12 +247,12 @@
       "flake": false,
       "locked": {
         "lastModified": 0,
-        "narHash": "sha256-sFJLGuPBa6NVZ36dChABT1vRiRkPBz10vL61c7XByF0=",
-        "path": "/nix/store/agalarqc5d5idjwg8q81sil1wnxx86jg-source",
+        "narHash": "sha256-HK+HmBSOarP9mFZnt4/E0gM0qRIqyyZQJQdXAeDXOt8=",
+        "path": "/nix/store/13wvx96xhql1r84d1szqhx70rp43mqwg-source",
         "type": "path"
       },
       "original": {
-        "path": "/nix/store/agalarqc5d5idjwg8q81sil1wnxx86jg-source",
+        "path": "/nix/store/13wvx96xhql1r84d1szqhx70rp43mqwg-source",
         "type": "path"
       }
     },

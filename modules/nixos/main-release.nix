@@ -5,7 +5,7 @@ let
   instance = app.repositoryInstances.remote-zettel;
   state = "/var/lib/remote-zettel-main-release";
   cache = "/var/cache/remote-zettel-main-release";
-  profile = "/nix/var/nix/profiles/remote-zettel-main";
+  profile = "/nix/var/nix/profiles/remote-zettel-main-${instance.epoch}";
   recipe = pkgs.writeText "remote-zettel-main-package.nix" ''
     { revision }:
     import ${remote-zettel.outPath}/nix/remote-zettel-package.nix {
@@ -17,7 +17,7 @@ let
     }
   '';
   settings = {
-    inherit recipe;
+    inherit recipe profile;
     repository = instance.repository;
     base = instance.baseCommitFile;
     source = instance.sourceRepository;
@@ -69,6 +69,27 @@ in {
   # Retire both whole-host activation entry points on this generation.
   systemd.services.remote-zettel-self-deployment.enable = false;
   systemd.services.remote-zettel-deployment-bridge.enable = false;
+    systemd.services.remote-zettel-deployment-status = {
+      description = "UID-authenticated read-only Work deployment status";
+      wantedBy = [ "multi-user.target" ];
+      serviceConfig = {
+        User = "root"; Group = app.selfDeployment.automatic.statusClientUser; UMask = "0077";
+        RuntimeDirectory = "remote-zettel-deployment-status"; RuntimeDirectoryMode = "0750";
+        ExecStart = lib.escapeShellArgs [ "${pkgs.python3}/bin/python3" "-I" "${remote-zettel-software.outPath}/scripts/deployment-status-proxy.py"
+          "--socket" "/run/remote-zettel-deployment-status/read.sock" "--backend" "/run/remote-zettel-self-deployment/status.sock" "--client-uid" (toString app.selfDeployment.automatic.statusClientUid) ];
+        PrivateNetwork = true; RestrictAddressFamilies = [ "AF_UNIX" ];
+        ProtectSystem = "strict"; ProtectHome = true; PrivateTmp = true; PrivateDevices = true;
+        NoNewPrivileges = true; CapabilityBoundingSet = "";
+        MemoryMax = "128M"; TasksMax = 32; LimitNOFILE = 128;
+        Restart = "on-failure"; RestartSec = 5; KillMode = "control-group";
+        StandardOutput = "null";
+      };
+    };
+  systemd.services.remote-zettel.environment.WORK_DEPLOYMENT_STATUS_JSON = builtins.toJSON [{
+    inherit (app.selfDeployment) repository target;
+    socketPath = "/run/remote-zettel-deployment-status/read.sock";
+    serverUid = 0;
+  }];
   systemd.services.remote-zettel-main-status = {
     wantedBy = [ "multi-user.target" ];
     conflicts = [ "remote-zettel-deployment-bridge.service" ];
